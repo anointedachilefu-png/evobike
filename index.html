@@ -7,6 +7,12 @@
 <meta name="description" content="Buy Surron Light Bee X, Ultra Bee and Storm Bee for $100. Next day delivery worldwide.">
 <meta name="robots" content="noai, noimageai">
 <meta name="googlebot" content="noai, noimageai">
+<link rel="canonical" href="https://evobike.store/">
+<meta property="og:title" content="EVOBIKE | Surron Electric Bikes - $100">
+<meta property="og:description" content="Surron Light Bee X, Ultra Bee and Storm Bee. Next day delivery worldwide.">
+<meta property="og:image" content="https://evobike.store/hero.jpg">
+<meta property="og:url" content="https://evobike.store/">
+<meta property="og:type" content="website">
 <link rel="icon" href="logo.png">
 <link rel="preload" as="image" href="logo.png" fetchpriority="high">
 <link rel="preload" as="image" href="hero.jpg" fetchpriority="high">
@@ -109,12 +115,15 @@
 <section style="background:#fff1f0" class="section"><div class="wrap">
   <div class="card reveal" style="max-width:760px;margin:auto;text-align:center;padding:38px 24px">
     <img src="logo.png" alt="EVOBIKE" style="height:52px;max-width:220px;margin:0 auto;object-fit:contain">
-    <h2 style="margin-top:20px">Warranty &amp; Delivery Document</h2>
+    <h2 style="margin-top:20px">Our Documents</h2>
     <p style="color:#666;line-height:1.7;margin:16px auto 24px;max-width:560px">
-      Every EVOBIKE order includes our official warranty and delivery document with battery cover, motor cover and delivery terms.
+      Every order from evobike.store includes our warranty document. Every bike is checked before dispatch using our inspection sheet.
     </p>
-    <a class="btn" href="warranty.pdf" target="_blank" rel="noopener">View Document</a>
-    <p style="color:#999;font-size:13px;margin-top:16px">PDF document • EVOBIKE official</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn" href="warranty.pdf" target="_blank" rel="noopener">Warranty Document</a>
+      <a class="btn2" href="inspection.pdf" target="_blank" rel="noopener">Inspection Sheet</a>
+    </div>
+    <p style="color:#999;font-size:13px;margin-top:16px">PDF documents • evobike.store</p>
   </div>
 </div></section>
 
@@ -147,9 +156,9 @@
     <details class="card reveal" style="padding:20px"><summary style="font-weight:800;cursor:pointer">How fast is delivery?</summary>
       <p style="color:#666;margin-top:10px">Next day delivery worldwide after payment confirmation.</p></details>
     <details class="card reveal" style="padding:20px"><summary style="font-weight:800;cursor:pointer">What is included?</summary>
-      <p style="color:#666;margin-top:10px">Bike, battery, charger, basic tools and warranty document.</p></details>
+      <p style="color:#666;margin-top:10px">Bike, battery, charger, basic tools, warranty document and inspection sheet.</p></details>
     <details class="card reveal" style="padding:20px"><summary style="font-weight:800;cursor:pointer">How do I contact EVOBIKE?</summary>
-      <p style="color:#666;margin-top:10px">WhatsApp: +1 334 789 0592<br>Email: evobike@gmail.com</p></details>
+      <p style="color:#666;margin-top:10px">WhatsApp: +1 334 789 0592<br>Email: evobike@gmail.com<br>Website: evobike.store</p></details>
   </div>
 </div></section>
 
@@ -158,7 +167,6 @@
 <script src="script.js?v=5"></script>
 <script>
 var garageOpened = false;
-
 function garageSound(){
   try{
     var ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -173,7 +181,6 @@ function garageSound(){
     o.start(); o.stop(ctx.currentTime + 1.8);
   }catch(e){}
 }
-
 function openGarage(){
   if(garageOpened) return;
   garageOpened = true;
@@ -186,25 +193,21 @@ function openGarage(){
     try{ sessionStorage.setItem('evoOpened','1'); }catch(e){}
   }, 1900);
 }
-
 function skipGarage(){
   garageOpened = true;
   document.getElementById('garage').classList.add('done');
   try{ sessionStorage.setItem('evoOpened','1'); }catch(e){}
 }
-
 if(typeof chatWA !== 'function'){
   window.chatWA = function(msg){
     window.open('https://wa.me/13347890592?text=' + encodeURIComponent(msg), '_blank');
   };
 }
-
 try{
   if(sessionStorage.getItem('evoOpened')){
     document.getElementById('garage').classList.add('done');
   }
 }catch(e){}
-
 window.addEventListener('load', function(){
   if(typeof startSnow === 'function') startSnow();
   if(typeof startCountdown === 'function') startCountdown();
