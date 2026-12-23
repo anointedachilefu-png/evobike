@@ -15,19 +15,19 @@
 </head>
 <body>
 
-<!-- GARAGE DOOR INTRO -->
+<!-- GARAGE DOOR - tap anywhere on red door -->
 <div id="garage">
-  <div id="shutter">
+  <div id="shutter" onclick="openGarage()">
     <img src="logo.png" alt="EVOBIKE" fetchpriority="high">
     <p style="color:#fff;font-weight:800;letter-spacing:2px;font-size:14px">CHRISTMAS SALE • SURRON $100</p>
-    <button class="open-btn" onclick="openGarage()">TAP TO OPEN</button>
-    <button class="skip" onclick="skipGarage()">Skip</button>
+    <button class="open-btn" type="button">TAP TO OPEN</button>
+    <button class="skip" type="button" onclick="event.stopPropagation();skipGarage()">Skip</button>
   </div>
 </div>
 
 <div id="site-header"></div>
 
-<!-- HERO -->
+<!-- HERO - snow only here -->
 <section class="hero">
   <canvas id="snow"></canvas>
   <div class="wrap hero-grid">
@@ -38,7 +38,7 @@
       <p id="countdown" style="font-weight:900;color:#111;font-size:20px"></p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
         <a class="btn" href="shop.html">Shop Bikes</a>
-        <button class="btn2" onclick="chatWA('Hello EVOBIKE, I want to buy a Surron for $100')">Chat on WhatsApp</button>
+        <button class="btn2" type="button" onclick="chatWA('Hello EVOBIKE, I want to buy a Surron for $100')">Chat on WhatsApp</button>
       </div>
       <p style="font-size:14px;margin-top:20px">✓ Next day delivery &nbsp; ✓ Worldwide &nbsp; ✓ Support 7 days</p>
     </div>
@@ -60,7 +60,7 @@
   <div>💬<p>WhatsApp Support</p></div>
 </div></section>
 
-<!-- FEATURED BIKES -->
+<!-- BIKES -->
 <section class="section"><div class="wrap">
   <h2 class="reveal">Shop Surron Bikes</h2>
   <p class="sub reveal">All models $100 during Christmas Sale. Tap a bike to see full details.</p>
@@ -90,7 +90,7 @@
   </div>
 </div></section>
 
-<!-- WHY -->
+<!-- WHY EVOBIKE -->
 <section class="section"><div class="wrap">
   <h2 class="reveal">Why Buy From EVOBIKE?</h2>
   <div class="grid3">
@@ -131,7 +131,7 @@
   </div>
 </div></section>
 
-<!-- FAQ + CONTACT -->
+<!-- FAQ -->
 <section class="section"><div class="wrap" style="max-width:800px">
   <h2 class="reveal">Questions</h2>
   <div style="margin-top:28px;display:grid;gap:14px">
@@ -150,11 +150,57 @@
 
 <script src="script.js"></script>
 <script>
+/* GARAGE TAP - inside index.html so it always works */
+var garageOpened = false;
+
+function garageSound(){
+  try{
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(55, ctx.currentTime);
+    o.frequency.linearRampToValueAtTime(95, ctx.currentTime + 1.6);
+    f.type = 'lowpass'; f.frequency.value = 220;
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.8);
+    o.connect(f); f.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 1.8);
+  }catch(e){}
+}
+
+function openGarage(){
+  if(garageOpened) return;
+  garageOpened = true;
+  garageSound();
+  document.getElementById('garage').classList.add('open');
+  var hero = document.getElementById('heroImg');
+  if(hero) setTimeout(function(){ hero.classList.add('flash'); }, 900);
+  setTimeout(function(){
+    document.getElementById('garage').classList.add('done');
+    try{ sessionStorage.setItem('evoOpened','1'); }catch(e){}
+  }, 1900);
+}
+
+function skipGarage(){
+  garageOpened = true;
+  document.getElementById('garage').classList.add('done');
+  try{ sessionStorage.setItem('evoOpened','1'); }catch(e){}
+}
+
+if(typeof chatWA !== 'function'){
+  window.chatWA = function(msg){
+    window.open('https://wa.me/13347890592?text=' + encodeURIComponent(msg), '_blank');
+  };
+}
+
+try{
   if(sessionStorage.getItem('evoOpened')){
     document.getElementById('garage').classList.add('done');
   }
-  startSnow();
-  startCountdown();
+}catch(e){}
+
+if(typeof startSnow === 'function') startSnow();
+if(typeof startCountdown === 'function') startCountdown();
 </script>
 </body>
 </html>
