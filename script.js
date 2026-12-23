@@ -7,26 +7,22 @@ stormbee:{name:"Surron Storm Bee",img:"stormbee.jpg",color:"Red / Black",page:"s
 };
 const WA_ICON='<img class="wa-icon" src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="WhatsApp">';
 const WA_ICON_GREEN='<img class="wa-icon" src="https://cdn.simpleicons.org/whatsapp/128C4B" alt="WhatsApp">';
-
 async function notify(type,data){
 if(!type||!type.startsWith('NEW EVOBIKE ORDER'))return;
-try{
-const payload={};
-payload.type=type;
-payload.data=data;
-payload.page=window.location.pathname;
-payload.time=new Date().toLocaleString();
-await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-}catch(e){}
+try{await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,data:data,[STRIPPED] Date().toLocaleString()})});}catch(e){}
 }
 function chatWA(msg){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');}
+function buyNow(){
+var t=document.querySelector('h1')?document.querySelector('h1').textContent:'';
+var key=t.includes('Ultra')?'ultrabee':t.includes('Storm')?'stormbee':'lightbee';
+location.href='checkout.html?bike='+key;
+}
 function toggleMenu(open){
 var d=document.getElementById('drawer'),b=document.getElementById('drawer-bg');
 if(d)d.classList.toggle('show',open);
 if(b)b.classList.toggle('show',open);
 document.body.style.overflow=open?'hidden':'';
 }
-
 document.addEventListener('DOMContentLoaded',function(){
 var h=document.getElementById('site-header');
 if(h)h.innerHTML=`
@@ -51,32 +47,34 @@ if(h)h.innerHTML=`
 <a href="lightbee.html">Light Bee X — $100</a>
 <a href="ultrabee.html">Ultra Bee — $100</a>
 <a href="stormbee.html">Storm Bee — $100</a>
+<a href="warranty.pdf" target="_blank">Warranty Document</a>
 </nav>
-<button class="btn wa-btn" type="button" style="margin-top:auto;padding:16px" onclick="chatWA('Hello EVOBIKE, I want to buy a Surron for $100')">${WA_ICON} Chat on WhatsApp</button>
+<button class="btn wa-btn" type="button" style="margin-top:auto;padding:16px;width:100%" onclick="chatWA('Hello EVOBIKE, I want to buy a Surron for $100')">${WA_ICON} Chat on WhatsApp</button>
 <p style="text-align:center;color:#888;font-size:13px;margin-top:14px">Next day delivery worldwide</p>
 </aside>`;
-
 var f=document.getElementById('site-footer');
 if(f)f.innerHTML=`
 <footer><div class="wrap">
 <img src="logo.png" alt="EVOBIKE">
 <p style="margin-top:16px;font-weight:800;color:#128C4B">${WA_ICON_GREEN}<span>+1 334 789 0592</span></p>
 <p style="color:#666;margin-top:8px">Email: evobike@gmail.com</p>
-<p style="color:#999;font-size:14px;margin-top:20px">© 2026 EVOBIKE. All rights reserved.</p>
+<p style="margin-top:14px;gap:18px!important">
+<a href="warranty.pdf" target="_blank" style="color:#e10600;font-weight:700">Warranty</a>
+<a href="inspection.pdf" target="_blank" style="color:#e10600;font-weight:700">Inspection</a>
+<a href="shop.html" style="font-weight:700">Shop</a>
+</p>
+<p style="color:#999;font-size:14px;margin-top:20px">© 2026 EVOBIKE • evobike.store</p>
 </div></footer>
 <a class="wa-float" href="#" aria-label="Chat on WhatsApp" onclick="chatWA('Hello EVOBIKE, I need help choosing a Surron');return false">${WA_ICON}</a>`;
-
 document.querySelectorAll('button,a').forEach(function(el){
 var t=el.textContent.trim();
 if(/whatsapp/i.test(t)&&!el.querySelector('.wa-icon')&&!el.classList.contains('wa-float')){
 el.insertAdjacentHTML('afterbegin',WA_ICON);
-if(/chat|ask|help/i.test(t))el.classList.add('wa-btn');
+if(/chat|ask|help|pay/i.test(t))el.classList.add('wa-btn');
 }
 });
-
 var heroPhoto=document.querySelector('.hero-photo');
 if(heroPhoto&&!heroPhoto.querySelector('.road'))heroPhoto.insertAdjacentHTML('beforeend','<div class="road"></div>');
-
 var grid=document.getElementById('bike-grid');
 if(grid)grid.innerHTML=Object.values(BIKES).map(function(b){
 return `<article class="card reveal">
@@ -93,21 +91,18 @@ return `<article class="card reveal">
 <p class="stock">● In stock - next day delivery</p>
 </div></article>`;
 }).join('');
-
 var h1=document.querySelector('h1');
 var title=h1?h1.textContent.trim():'';
-if(/Light Bee|Ultra Bee|Storm Bee/.test(title)){
+if(/Light Bee|Ultra Bee|Storm Bee/.test(title)&&location.pathname.includes('bee.html')){
 document.body.classList.add('has-sticky');
 document.body.insertAdjacentHTML('beforeend',`<div class="sticky-buy" id="stickyBuy"><div><span class="old">$4,499</span><p class="price" style="font-size:26px;line-height:1">$100</p></div><button class="btn" type="button" onclick="buyNow()">Buy Now</button></div>`);
 setTimeout(function(){var bar=document.getElementById('stickyBuy');if(bar)bar.classList.add('show');},500);
 }
-
 var io=new IntersectionObserver(function(entries){
 entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show');});
 },{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 });
-
 function startSnow(){
 var c=document.getElementById('snow');if(!c)return;
 var x=c.getContext('2d'),W,H,flakes=[];
@@ -120,7 +115,6 @@ flakes.forEach(function(fl){x.beginPath();x.arc(fl.x,fl.y,fl.r,0,7);x.fill();fl.
 requestAnimationFrame(draw);
 })();
 }
-
 function startCountdown(){
 var el=document.getElementById('countdown');if(!el)return;
 function tick(){
@@ -131,8 +125,6 @@ el.textContent='Christmas Sale ends in '+d+'d '+h+'h '+m+'m '+s+'s';
 }
 tick();setInterval(tick,1000);
 }
-
-/* ANTI-COPY */
 document.addEventListener('contextmenu',function(e){if(!e.target.closest('input,select,textarea'))e.preventDefault();});
 document.addEventListener('copy',function(e){if(!e.target.closest('input,select,textarea'))e.preventDefault();});
 document.addEventListener('cut',function(e){if(!e.target.closest('input,select,textarea'))e.preventDefault();});
