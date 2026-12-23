@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Surron Bikes - $100 | EVOBIKE</title>
+<meta name="description" content="Shop Surron Light Bee X, Ultra Bee and Storm Bee for $100. Next day delivery worldwide.">
+<link rel="preload" as="image" href="logo.png" fetchpriority="high">
+<link rel="preload" as="image" href="lightbee.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="ultrabee.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="stormbee.jpg" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<!-- PAGE TITLE -->
+<section style="background:#fafafa;border-bottom:1px solid #eee">
+  <div class="wrap" style="padding:50px 20px">
+    <p style="font-size:14px;color:#888;font-weight:700">
+      <a href="index.html">Home</a> &nbsp;/&nbsp; <span class="tred">Shop</span>
+    </p>
+    <h1 style="font-size:46px;font-weight:900;margin-top:12px">Shop Surron Bikes</h1>
+    <p style="color:#666;font-size:18px;margin-top:10px">
+      🎄 Christmas Sale — every bike <b class="tred">$100</b>. Next day delivery worldwide.
+    </p>
+    <p id="countdown" style="font-weight:900;margin-top:14px"></p>
+  </div>
+</section>
+
+<!-- FILTER -->
+<section class="wrap" style="padding-top:34px">
+  <div style="display:flex;gap:10px;flex-wrap:wrap" id="filters">
+    <button class="btn filter-btn" data-filter="all" style="padding:10px 22px">All Bikes</button>
+    <button class="btn2 filter-btn" data-filter="Black" style="padding:8px 22px">Black</button>
+    <button class="btn2 filter-btn" data-filter="White" style="padding:8px 22px">White</button>
+    <button class="btn2 filter-btn" data-filter="Red" style="padding:8px 22px">Red</button>
+  </div>
+  <p id="result-count" style="color:#888;font-size:14px;margin-top:16px;font-weight:700"></p>
+</section>
+
+<!-- BIKES -->
+<section class="wrap" style="padding-bottom:70px">
+  <div id="shop-grid" class="grid3"></div>
+</section>
+
+<!-- HELP BANNER -->
+<section style="background:#e10600;color:#fff">
+  <div class="wrap" style="padding:50px 20px;text-align:center">
+    <h2 style="font-size:34px;font-weight:900">Not Sure Which Surron To Pick?</h2>
+    <p style="margin-top:12px;opacity:.9;font-size:17px">Chat with us on WhatsApp, we will help you choose in 2 minutes.</p>
+    <button onclick="chatWA('Hello EVOBIKE, help me choose between Light Bee, Ultra Bee and Storm Bee')"
+      style="background:#fff;color:#e10600;font-weight:900;padding:15px 32px;border:0;border-radius:999px;margin-top:24px;cursor:pointer;font-size:16px">
+      Ask on WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust"><div class="wrap trust-grid">
+  <div>🚚<p>Next Day Delivery</p></div>
+  <div>🌍<p>Worldwide Shipping</p></div>
+  <div>🛡️<p>Quality Checked</p></div>
+  <div>💬<p>WhatsApp Support</p></div>
+</div></section>
+
+<div id="site-footer"></div>
+
+<script src="script.js"></script>
+<script>
+  startCountdown();
+
+  const grid = document.getElementById('shop-grid');
+  const count = document.getElementById('result-count');
+
+  function renderShop(filter){
+    const list = Object.values(BIKES).filter(b =>
+      filter === 'all' || b.color.includes(filter)
+    );
+
+    count.textContent = list.length + (list.length === 1 ? ' bike' : ' bikes') + ' found';
+
+    grid.innerHTML = list.map(b => `
+      <article class="card reveal show">
+        <a href="${b.page}">
+          <div class="imgbox">
+            <img src="${b.img}" alt="${b.name}" loading="eager" fetchpriority="high">
+          </div>
+        </a>
+        <div class="card-body">
+          <span class="badge">CHRISTMAS SALE</span>
+          <h3 style="font-size:21px;font-weight:900;margin-top:12px">${b.name}</h3>
+          <p style="color:#666;font-size:14px;margin-top:6px">${b.spec}</p>
+          <p style="margin-top:8px"><b>Colour:</b> ${b.color}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+            <div><span class="old">$4,499</span><p class="price">$100</p></div>
+            <a class="btn" href="${b.page}">View Bike</a>
+          </div>
+          <p class="stock">● In stock - next day delivery</p>
+          <button class="btn2" style="width:100%;margin-top:14px"
+            onclick="location.href='checkout.html?bike=${encodeURIComponent(b.name)}'">
+            Buy Now - $100
+          </button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  renderShop('all');
+
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>{
+        b.className = 'btn2 filter-btn'; b.style.padding='8px 22px';
+      });
+      btn.className = 'btn filter-btn'; btn.style.padding='10px 22px';
+      renderShop(btn.dataset.filter);
+      notify('SHOP FILTER',{filter:btn.dataset.filter});
+    });
+  });
+</script>
+</body>
+</html>
