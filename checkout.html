@@ -4,214 +4,106 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout | EVOBIKE</title>
-<link rel="preload" as="image" href="logo.png" fetchpriority="high">
-<link rel="preload" as="image" href="lightbee.jpg">
-<link rel="preload" as="image" href="ultrabee.jpg">
-<link rel="preload" as="image" href="stormbee.jpg">
-<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noai, noimageai">
+<link rel="canonical" href="https://evobike.store/checkout.html">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css?v=6">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-
 <div id="site-header"></div>
 
-<section class="wrap" style="padding:36px 20px 66px">
-  <p style="font-size:14px;color:#888;font-weight:700">
-    <a href="index.html">Home</a> / <a href="shop.html">Shop</a> /
-    <span class="tred">Checkout</span>
-  </p>
-  <h1 style="font-size:42px;font-weight:900;margin-top:12px">Checkout</h1>
-  <p style="color:#666;margin-top:8px">Fill your details. Payment will open on WhatsApp.</p>
+<section class="section"><div class="wrap" style="max-width:760px">
+  <h2>Checkout</h2>
+  <p class="sub">Fill your details. Click Pay and WhatsApp will open with your order. We send payment details there.</p>
 
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;font-weight:800;font-size:14px;align-items:center">
-    <span class="badge">1. Your Details</span>
-    <span style="color:#ccc">→</span>
-    <span class="badge">2. Pay on WhatsApp</span>
-    <span style="color:#ccc">→</span>
-    <span class="badge">3. Next Day Delivery</span>
-  </div>
-
-  <div class="product-grid" style="align-items:start">
-
-    <!-- FORM -->
-    <div class="card" style="padding:28px">
-      <h2 style="font-size:24px;font-weight:900">Delivery Details</h2>
-
-      <div class="form-grid">
-        <input id="name" placeholder="Full Name *">
-        <input id="phone" placeholder="Phone / WhatsApp Number *">
-        <input id="email" placeholder="Email Address" type="email">
-        <input id="country" placeholder="Country *">
-        <input id="city" placeholder="City *">
-        <input id="zip" placeholder="ZIP / Postal Code">
-        <input id="address" placeholder="Full Delivery Address *" class="full">
-        <input id="note" placeholder="Order note (optional)" class="full">
-      </div>
-
-      <h2 style="font-size:24px;font-weight:900;margin-top:34px">Your Bike</h2>
-      <div class="form-grid">
-        <select id="bike">
-          <option>Surron Light Bee X</option>
-          <option>Surron Ultra Bee</option>
-          <option>Surron Storm Bee</option>
-        </select>
-        <select id="color">
-          <option>Black / White</option>
-          <option>White</option>
-          <option>Red / Black</option>
-          <option>Black</option>
-          <option>Red</option>
-        </select>
-      </div>
-
-      <p style="font-weight:900;margin-top:24px">Quantity</p>
-      <div style="display:flex;align-items:center;gap:16px;margin-top:10px">
-        <button class="btn2" type="button" onclick="changeQty(-1)" style="padding:8px 18px;font-size:18px">−</button>
-        <b id="qty" style="font-size:20px">1</b>
-        <button class="btn2" type="button" onclick="changeQty(1)" style="padding:8px 18px;font-size:18px">+</button>
-      </div>
-    </div>
-
-    <!-- SUMMARY -->
-    <div class="card" style="padding:28px">
-      <h2 style="font-size:24px;font-weight:900">Order Summary</h2>
-
-      <img id="summaryImg" src="ultrabee.jpg" alt="Your Surron"
-           loading="eager" fetchpriority="high"
-           style="width:100%;height:240px;object-fit:contain;margin-top:20px">
-
-      <h3 id="summaryBike" style="font-size:20px;font-weight:900;margin-top:16px">Surron Ultra Bee</h3>
-      <p id="summaryMeta" style="color:#666;margin-top:6px">White • Qty 1</p>
-
-      <table class="spec">
-        <tr><td>Bike price</td><td style="text-align:right" id="subtotal">$100</td></tr>
-        <tr><td>Delivery</td><td style="text-align:right;color:#16a34a;font-weight:800">FREE - Next Day</td></tr>
-        <tr><td style="color:#111;font-size:18px">Total</td>
-            <td style="text-align:right" class="price" id="total">$100</td></tr>
-      </table>
-
-      <button id="payBtn" class="btn" type="button" onclick="payNow()"
-        style="width:100%;padding:17px;margin-top:24px;font-size:18px">
-        Pay <span id="payTotal">$100</span> on WhatsApp
-      </button>
-
-      <button class="btn2" type="button"
-        onclick="chatWA('Hello EVOBIKE, I need help with my checkout')"
-        style="width:100%;padding:14px;margin-top:12px">
-        Need Help? Chat on WhatsApp
-      </button>
-
-      <ul style="list-style:none;margin-top:22px;line-height:2.1;font-weight:700;font-size:14px">
-        <li>🔒 Payment details sent in WhatsApp chat</li>
-        <li>🚚 Next day delivery worldwide</li>
-        <li>📦 Tracking sent after payment</li>
-      </ul>
+  <div class="card" style="margin-top:26px;padding:22px;display:flex;gap:18px;align-items:center">
+    <img id="bikeImg" src="lightbee.jpg" alt="Surron" style="width:110px;height:90px;object-fit:contain;flex:0 0 110px">
+    <div style="min-width:0">
+      <h3 id="bikeName" style="font-size:20px;font-weight:900">Surron Light Bee X</h3>
+      <p style="color:#666;font-size:14px;margin-top:4px">Next day delivery worldwide</p>
+      <p class="price" style="font-size:28px;margin-top:6px">$100</p>
     </div>
   </div>
-</section>
+
+  <form id="orderForm" style="margin-top:26px">
+    <div class="form-grid">
+      <input id="name" placeholder="Full name" required>
+      <input id="phone" placeholder="Phone / WhatsApp number" required>
+      <input id="email" type="email" placeholder="Email address">
+      <input id="country" placeholder="Country" required>
+      <input id="city" placeholder="City" required>
+      <input id="address" placeholder="Delivery address" required>
+      <select id="bike" class="full">
+        <option value="lightbee">Surron Light Bee X - $100</option>
+        <option value="ultrabee">Surron Ultra Bee - $100</option>
+        <option value="stormbee">Surron Storm Bee - $100</option>
+      </select>
+    </div>
+
+    <div class="card" style="margin-top:22px;padding:20px">
+      <p style="display:flex;justify-content:space-between"><span>Bike</span><b>$100.00</b></p>
+      <p style="display:flex;justify-content:space-between;margin-top:10px"><span>Delivery</span><b>Included</b></p>
+      <hr style="border:0;border-top:1px solid #eee;margin:16px 0">
+      <p style="display:flex;justify-content:space-between;font-size:19px"><b>Total</b><b style="color:#e10600">$100.00</b></p>
+    </div>
+
+    <button class="btn wa-btn" type="submit" style="width:100%;margin-top:22px;padding:17px;font-size:17px">
+      Pay on WhatsApp - $100
+    </button>
+
+    <p style="text-align:center;margin-top:16px;font-size:14px;color:#666">
+      By ordering you agree to our
+      <a href="warranty.pdf" target="_blank" style="color:#e10600;font-weight:700;text-decoration:underline">Warranty Document</a>
+    </p>
+  </form>
+</div></section>
 
 <div id="site-footer"></div>
-
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 <script>
-  var IMAGES = {
-    "Surron Light Bee X":"lightbee.jpg",
-    "Surron Ultra Bee":"ultrabee.jpg",
-    "Surron Storm Bee":"stormbee.jpg"
+var params = new URLSearchParams(location.search);
+var selected = params.get('bike') || 'lightbee';
+var bikeSelect = document.getElementById('bike');
+if(BIKES[selected]) bikeSelect.value = selected;
+
+function updateBike(){
+  var b = BIKES[bikeSelect.value];
+  document.getElementById('bikeName').textContent = b.name;
+  document.getElementById('bikeImg').src = b.img;
+}
+bikeSelect.addEventListener('change', updateBike);
+updateBike();
+
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var b = BIKES[bikeSelect.value];
+  var order = {
+    bike: b.name,
+    price: '$100',
+    name: document.getElementById('name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    country: document.getElementById('country').value.trim(),
+    city: document.getElementById('city').value.trim(),
+    address: document.getElementById('address').value.trim()
   };
-
-  var PRICE_NOW = (typeof PRICE !== 'undefined') ? PRICE : 100;
-  var WA_NOW = (typeof WA !== 'undefined') ? WA : "13347890592";
-
-  var params = new URLSearchParams(location.search);
-  var qty = Math.max(1, Math.min(10, parseInt(params.get('qty')) || 1));
-
-  var bikeEl = document.getElementById('bike');
-  var colorEl = document.getElementById('color');
-
-  if(params.get('bike') && IMAGES[params.get('bike')]){
-    bikeEl.value = params.get('bike');
+  if(typeof notify === 'function'){
+    notify('NEW EVOBIKE ORDER', order);
   }
-  if(params.get('color')){
-    for(var i=0;i<colorEl.options.length;i++){
-      if(colorEl.options[i].value === params.get('color')){
-        colorEl.value = colorEl.options[i].value;
-      }
-    }
-  }
-
-  function updateSummary(){
-    var total = qty * PRICE_NOW;
-    document.getElementById('qty').textContent = qty;
-    document.getElementById('summaryImg').src = IMAGES[bikeEl.value];
-    document.getElementById('summaryBike').textContent = bikeEl.value;
-    document.getElementById('summaryMeta').textContent = colorEl.value + ' • Qty ' + qty;
-    document.getElementById('subtotal').textContent = '$' + total;
-    document.getElementById('total').textContent = '$' + total;
-    var pt = document.getElementById('payTotal');
-    if(pt) pt.textContent = '$' + total;
-  }
-
-  function changeQty(n){
-    qty = Math.max(1, Math.min(10, qty + n));
-    updateSummary();
-  }
-
-  bikeEl.addEventListener('change', updateSummary);
-  colorEl.addEventListener('change', updateSummary);
-  updateSummary();
-
-  async function payNow(){
-    var order = {
-      name: document.getElementById('name').value.trim(),
-      phone: document.getElementById('phone').value.trim(),
-      email: document.getElementById('email').value.trim(),
-      country: document.getElementById('country').value.trim(),
-      city: document.getElementById('city').value.trim(),
-      zip: document.getElementById('zip').value.trim(),
-      address: document.getElementById('address').value.trim(),
-      note: document.getElementById('note').value.trim(),
-      bike: bikeEl.value,
-      color: colorEl.value,
-      qty: qty,
-      total: '$' + (qty * PRICE_NOW)
-    };
-
-    if(!order.name || !order.phone || !order.country || !order.city || !order.address){
-      alert('Please fill name, phone, country, city and delivery address');
-      return;
-    }
-
-    var btn = document.getElementById('payBtn');
-    btn.textContent = 'Opening WhatsApp...';
-    btn.disabled = true;
-
-    /* Telegram notification - real order only */
-    if(typeof notify === 'function'){
-      await notify('NEW EVOBIKE ORDER - ' + order.total, order);
-    }
-
-    var msg =
-'Hello EVOBIKE, I want to pay ' + order.total + ' for a Surron.\n\n' +
-'Name: ' + order.name + '\n' +
-'Phone: ' + order.phone + '\n' +
-'Email: ' + order.email + '\n' +
-'Bike: ' + order.bike + '\n' +
-'Colour: ' + order.color + '\n' +
-'Quantity: ' + order.qty + '\n' +
-'Country: ' + order.country + '\n' +
-'City: ' + order.city + '\n' +
-'ZIP: ' + order.zip + '\n' +
-'Address: ' + order.address + '\n' +
-'Note: ' + order.note + '\n' +
-'Total: ' + order.total + '\n\n' +
-'Please send me payment details.';
-
-    window.open('https://wa.me/' + WA_NOW + '?text=' + encodeURIComponent(msg), '_blank');
-
-    btn.innerHTML = 'Pay <span id="payTotal">$' + (qty * PRICE_NOW) + '</span> on WhatsApp';
-    btn.disabled = false;
-  }
+  var msg =
+    'Hello EVOBIKE, I want to order:\n\n' +
+    'Bike: ' + order.bike + '\n' +
+    'Price: $100\n' +
+    'Name: ' + order.name + '\n' +
+    'Phone: ' + order.phone + '\n' +
+    'Email: ' + order.email + '\n' +
+    'Country: ' + order.country + '\n' +
+    'City: ' + order.city + '\n' +
+    'Address: ' + order.address + '\n\n' +
+    'Please send payment details.';
+  chatWA(msg);
+});
 </script>
 </body>
 </html>
