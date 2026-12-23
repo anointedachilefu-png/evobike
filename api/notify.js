@@ -11,22 +11,22 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'Missing Telegram env variables' });
   }
 
-  let text = `🔔 EVOBIKE NOTIFICATION\n\n`;
-  text += `Type: ${type || 'UNKNOWN'}\n`;
-  if (page) text += `Page: ${page}\n`;
-  text += `Time: ${time || new Date().toLocaleString()}\n`;
+  let text = '🔔 EVOBIKE NOTIFICATION\n\n';
+  text += 'Type: ' + (type || 'UNKNOWN') + '\n';
+  if (page) text += 'Page: ' + page + '\n';
+  text += 'Time: ' + (time || new Date().toLocaleString()) + '\n';
 
   if (data && Object.keys(data).length) {
-    text += `\n--- Details ---\n`;
+    text += '\n--- Details ---\n';
     for (const [key, value] of Object.entries(data)) {
       if (value !== '' && value !== null && value !== undefined) {
-        text += `${key}: ${value}\n`;
+        text += key + ': ' + value + '\n';
       }
     }
   }
 
   try {
-    const tg = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const tg = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: text })
@@ -36,7 +36,6 @@ export default async function handler(req, res) {
     if (!result.ok) {
       return res.status(500).json({ ok: false, error: result.description });
     }
-
     return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(500).json({ ok: false, error: 'Telegram request failed' });
