@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EVOBIKE | Surron Electric Bikes - $100</title>
 <meta name="description" content="Buy Surron Light Bee X, Ultra Bee and Storm Bee for $100. Next day delivery worldwide.">
+<meta name="robots" content="noai, noimageai">
+<meta name="googlebot" content="noai, noimageai">
+<link rel="icon" href="logo.png">
 <link rel="preload" as="image" href="logo.png" fetchpriority="high">
 <link rel="preload" as="image" href="hero.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="lightbee.jpg">
 <link rel="preload" as="image" href="ultrabee.jpg">
 <link rel="preload" as="image" href="stormbee.jpg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -69,7 +72,7 @@
 <section style="background:#fafafa" class="section"><div class="wrap">
   <div class="product-grid" style="padding:0">
     <img src="gallery.jpg" alt="Surron bikes in stock" loading="eager"
-         style="width:100%;height:440px;object-fit:cover;border-radius:24px" class="reveal">
+         style="width:100%;height:440px;max-height:70vw;object-fit:cover;border-radius:24px" class="reveal">
     <div class="reveal">
       <h2>In Stock. Ready To Ship.</h2>
       <p class="sub" style="font-size:18px;line-height:1.6;margin-top:16px">
@@ -104,6 +107,18 @@
 </div></section>
 
 <section style="background:#fff1f0" class="section"><div class="wrap">
+  <div class="card reveal" style="max-width:760px;margin:auto;text-align:center;padding:38px 24px">
+    <img src="logo.png" alt="EVOBIKE" style="height:52px;max-width:220px;margin:0 auto;object-fit:contain">
+    <h2 style="margin-top:20px">Warranty &amp; Delivery Document</h2>
+    <p style="color:#666;line-height:1.7;margin:16px auto 24px;max-width:560px">
+      Every EVOBIKE order includes our official warranty and delivery document with battery cover, motor cover and delivery terms.
+    </p>
+    <a class="btn" href="warranty.pdf" target="_blank" rel="noopener">View Document</a>
+    <p style="color:#999;font-size:13px;margin-top:16px">PDF document • EVOBIKE official</p>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
   <h2 class="reveal">Customer Reviews</h2>
   <div class="grid3">
     <div class="card reveal"><div class="card-body">
@@ -124,7 +139,7 @@
   </div>
 </div></section>
 
-<section class="section"><div class="wrap" style="max-width:800px">
+<section style="background:#fafafa" class="section"><div class="wrap" style="max-width:800px">
   <h2 class="reveal">Questions</h2>
   <div style="margin-top:28px;display:grid;gap:14px">
     <details class="card reveal" style="padding:20px"><summary style="font-weight:800;cursor:pointer">How do I pay?</summary>
@@ -132,7 +147,7 @@
     <details class="card reveal" style="padding:20px"><summary style="font-weight:800;cursor:pointer">How fast is delivery?</summary>
       <p style="color:#666;margin-top:10px">Next day delivery worldwide after payment confirmation.</p></details>
     <details class="card reveal" style="padding:20px"><summary style="font-weight:800;cursor:pointer">What is included?</summary>
-      <p style="color:#666;margin-top:10px">Bike, battery, charger and basic tools.</p></details>
+      <p style="color:#666;margin-top:10px">Bike, battery, charger, basic tools and warranty document.</p></details>
     <details class="card reveal" style="padding:20px"><summary style="font-weight:800;cursor:pointer">How do I contact EVOBIKE?</summary>
       <p style="color:#666;margin-top:10px">WhatsApp: +1 334 789 0592<br>Email: evobike@gmail.com</p></details>
   </div>
@@ -140,7 +155,7 @@
 
 <div id="site-footer"></div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 <script>
 var garageOpened = false;
 
@@ -193,9 +208,6 @@ try{
 window.addEventListener('load', function(){
   if(typeof startSnow === 'function') startSnow();
   if(typeof startCountdown === 'function') startCountdown();
-  document.querySelectorAll('.reveal').forEach(function(el){
-    el.classList.add('show');
-  });
 });
 </script>
 </body>
