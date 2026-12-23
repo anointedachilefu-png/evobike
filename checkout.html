@@ -15,7 +15,7 @@
 
 <div id="site-header"></div>
 
-<section class="wrap" style="padding:40px 20px 70px">
+<section class="wrap" style="padding:36px 20px 66px">
   <p style="font-size:14px;color:#888;font-weight:700">
     <a href="index.html">Home</a> / <a href="shop.html">Shop</a> /
     <span class="tred">Checkout</span>
@@ -23,8 +23,7 @@
   <h1 style="font-size:42px;font-weight:900;margin-top:12px">Checkout</h1>
   <p style="color:#666;margin-top:8px">Fill your details. Payment will open on WhatsApp.</p>
 
-  <!-- STEPS -->
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;font-weight:800;font-size:14px">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;font-weight:800;font-size:14px;align-items:center">
     <span class="badge">1. Your Details</span>
     <span style="color:#ccc">→</span>
     <span class="badge">2. Pay on WhatsApp</span>
@@ -67,14 +66,14 @@
 
       <p style="font-weight:900;margin-top:24px">Quantity</p>
       <div style="display:flex;align-items:center;gap:16px;margin-top:10px">
-        <button class="btn2" onclick="changeQty(-1)" style="padding:8px 18px;font-size:18px">−</button>
+        <button class="btn2" type="button" onclick="changeQty(-1)" style="padding:8px 18px;font-size:18px">−</button>
         <b id="qty" style="font-size:20px">1</b>
-        <button class="btn2" onclick="changeQty(1)" style="padding:8px 18px;font-size:18px">+</button>
+        <button class="btn2" type="button" onclick="changeQty(1)" style="padding:8px 18px;font-size:18px">+</button>
       </div>
     </div>
 
     <!-- SUMMARY -->
-    <div class="card" style="padding:28px;position:sticky;top:100px">
+    <div class="card" style="padding:28px">
       <h2 style="font-size:24px;font-weight:900">Order Summary</h2>
 
       <img id="summaryImg" src="ultrabee.jpg" alt="Your Surron"
@@ -91,14 +90,15 @@
             <td style="text-align:right" class="price" id="total">$100</td></tr>
       </table>
 
-      <button id="payBtn" class="btn" onclick="payNow()"
+      <button id="payBtn" class="btn" type="button" onclick="payNow()"
         style="width:100%;padding:17px;margin-top:24px;font-size:18px">
         Pay <span id="payTotal">$100</span> on WhatsApp
       </button>
 
-      <button class="btn2" onclick="chatWA('Hello EVOBIKE, I need help with my checkout')"
+      <button class="btn2" type="button"
+        onclick="chatWA('Hello EVOBIKE, I need help with my checkout')"
         style="width:100%;padding:14px;margin-top:12px">
-        Need Help? Chat Us
+        Need Help? Chat on WhatsApp
       </button>
 
       <ul style="list-style:none;margin-top:22px;line-height:2.1;font-weight:700;font-size:14px">
@@ -114,32 +114,42 @@
 
 <script src="script.js"></script>
 <script>
-  const IMAGES = {
+  var IMAGES = {
     "Surron Light Bee X":"lightbee.jpg",
     "Surron Ultra Bee":"ultrabee.jpg",
     "Surron Storm Bee":"stormbee.jpg"
   };
 
-  const params = new URLSearchParams(location.search);
-  let qty = Math.max(1, Math.min(10, parseInt(params.get('qty')) || 1));
+  var PRICE_NOW = (typeof PRICE !== 'undefined') ? PRICE : 100;
+  var WA_NOW = (typeof WA !== 'undefined') ? WA : "13347890592";
 
-  const bikeEl = document.getElementById('bike');
-  const colorEl = document.getElementById('color');
+  var params = new URLSearchParams(location.search);
+  var qty = Math.max(1, Math.min(10, parseInt(params.get('qty')) || 1));
 
-  if(params.get('bike') && IMAGES[params.get('bike')]) bikeEl.value = params.get('bike');
+  var bikeEl = document.getElementById('bike');
+  var colorEl = document.getElementById('color');
+
+  if(params.get('bike') && IMAGES[params.get('bike')]){
+    bikeEl.value = params.get('bike');
+  }
   if(params.get('color')){
-    [...colorEl.options].forEach(o=>{ if(o.value===params.get('color')) colorEl.value=o.value; });
+    for(var i=0;i<colorEl.options.length;i++){
+      if(colorEl.options[i].value === params.get('color')){
+        colorEl.value = colorEl.options[i].value;
+      }
+    }
   }
 
   function updateSummary(){
-    const total = qty * PRICE;
+    var total = qty * PRICE_NOW;
     document.getElementById('qty').textContent = qty;
     document.getElementById('summaryImg').src = IMAGES[bikeEl.value];
     document.getElementById('summaryBike').textContent = bikeEl.value;
     document.getElementById('summaryMeta').textContent = colorEl.value + ' • Qty ' + qty;
     document.getElementById('subtotal').textContent = '$' + total;
     document.getElementById('total').textContent = '$' + total;
-    document.getElementById('payTotal').textContent = '$' + total;
+    var pt = document.getElementById('payTotal');
+    if(pt) pt.textContent = '$' + total;
   }
 
   function changeQty(n){
@@ -152,7 +162,7 @@
   updateSummary();
 
   async function payNow(){
-    const order = {
+    var order = {
       name: document.getElementById('name').value.trim(),
       phone: document.getElementById('phone').value.trim(),
       email: document.getElementById('email').value.trim(),
@@ -164,7 +174,7 @@
       bike: bikeEl.value,
       color: colorEl.value,
       qty: qty,
-      total: '$' + (qty * PRICE)
+      total: '$' + (qty * PRICE_NOW)
     };
 
     if(!order.name || !order.phone || !order.country || !order.city || !order.address){
@@ -172,34 +182,34 @@
       return;
     }
 
-    const btn = document.getElementById('payBtn');
+    var btn = document.getElementById('payBtn');
     btn.textContent = 'Opening WhatsApp...';
     btn.disabled = true;
 
-    /* Send order to Telegram @evoebikebot first */
-    await notify('NEW EVOBIKE ORDER - ' + order.total, order);
+    /* Telegram notification - real order only */
+    if(typeof notify === 'function'){
+      await notify('NEW EVOBIKE ORDER - ' + order.total, order);
+    }
 
-    const msg =
-`Hello EVOBIKE, I want to pay ${order.total} for a Surron.
+    var msg =
+'Hello EVOBIKE, I want to pay ' + order.total + ' for a Surron.\n\n' +
+'Name: ' + order.name + '\n' +
+'Phone: ' + order.phone + '\n' +
+'Email: ' + order.email + '\n' +
+'Bike: ' + order.bike + '\n' +
+'Colour: ' + order.color + '\n' +
+'Quantity: ' + order.qty + '\n' +
+'Country: ' + order.country + '\n' +
+'City: ' + order.city + '\n' +
+'ZIP: ' + order.zip + '\n' +
+'Address: ' + order.address + '\n' +
+'Note: ' + order.note + '\n' +
+'Total: ' + order.total + '\n\n' +
+'Please send me payment details.';
 
-Name: ${order.name}
-Phone: ${order.phone}
-Email: ${order.email}
-Bike: ${order.bike}
-Colour: ${order.color}
-Quantity: ${order.qty}
-Country: ${order.country}
-City: ${order.city}
-ZIP: ${order.zip}
-Address: ${order.address}
-Note: ${order.note}
-Total: ${order.total}
+    window.open('https://wa.me/' + WA_NOW + '?text=' + encodeURIComponent(msg), '_blank');
 
-Please send me payment details.`;
-
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
-
-    btn.innerHTML = 'Pay <span id="payTotal">$' + (qty * PRICE) + '</span> on WhatsApp';
+    btn.innerHTML = 'Pay <span id="payTotal">$' + (qty * PRICE_NOW) + '</span> on WhatsApp';
     btn.disabled = false;
   }
 </script>
