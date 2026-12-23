@@ -7,7 +7,8 @@ const BIKES = {
   stormbee:{name:"Surron Storm Bee",img:"stormbee.jpg",color:"Red / Black",page:"stormbee.html",spec:"110km/h • Full-size • Maximum power"}
 };
 
-const WA_ICON = [STRIPPED 648 bytes];
+const WA_ICON = '<img class="wa-icon" src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="WhatsApp">';
+const WA_ICON_GREEN = '<img class="wa-icon" src="https://cdn.simpleicons.org/whatsapp/128C4B" alt="WhatsApp">';
 
 async function notify(type, data){
   if(!type || !type.startsWith('NEW EVOBIKE ORDER')) return;
@@ -17,7 +18,6 @@ async function notify(type, data){
     payload.data = data;
     payload.page = window.location.pathname;
     payload.time = new Date().toLocaleString();
-
     await fetch('/api/notify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <footer><div class="wrap">
     <img src="logo.png" alt="EVOBIKE">
     <p style="margin-top:16px;font-weight:800;display:flex;justify-content:center;align-items:center;gap:8px;color:#128C4B">
-      ${WA_ICON} +1 334 789 0592
+      ${WA_ICON_GREEN} +1 334 789 0592
     </p>
     <p style="color:#666;margin-top:8px">Email: evobike@gmail.com</p>
     <p style="color:#999;font-size:14px;margin-top:20px">© 2026 EVOBIKE. All rights reserved.</p>
@@ -92,8 +92,12 @@ document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('button, a').forEach(function(el){
     var t = el.textContent.trim();
     if(/whatsapp/i.test(t) && !el.querySelector('.wa-icon') && !el.classList.contains('wa-float')){
-      el.insertAdjacentHTML('afterbegin', WA_ICON);
-      if(/chat|ask|help/i.test(t)) el.classList.add('wa-btn');
+      if(/chat|ask|help/i.test(t)){
+        el.classList.add('wa-btn');
+        el.insertAdjacentHTML('afterbegin', WA_ICON);
+      } else {
+        el.insertAdjacentHTML('afterbegin', WA_ICON);
+      }
     }
   });
 
