@@ -10,12 +10,11 @@
 <link rel="preload" as="image" href="lightbee.jpg">
 <link rel="preload" as="image" href="ultrabee.jpg">
 <link rel="preload" as="image" href="stormbee.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<!-- GARAGE DOOR - tap anywhere on red door -->
 <div id="garage">
   <div id="shutter" onclick="openGarage()">
     <img src="logo.png" alt="EVOBIKE" fetchpriority="high">
@@ -27,7 +26,6 @@
 
 <div id="site-header"></div>
 
-<!-- HERO - snow only here -->
 <section class="hero">
   <canvas id="snow"></canvas>
   <div class="wrap hero-grid">
@@ -52,7 +50,6 @@
   </div>
 </section>
 
-<!-- TRUST -->
 <section class="trust"><div class="wrap trust-grid">
   <div>🚚<p>Next Day Delivery</p></div>
   <div>🌍<p>Worldwide Shipping</p></div>
@@ -60,7 +57,6 @@
   <div>💬<p>WhatsApp Support</p></div>
 </div></section>
 
-<!-- BIKES -->
 <section class="section"><div class="wrap">
   <h2 class="reveal">Shop Surron Bikes</h2>
   <p class="sub reveal">All models $100 during Christmas Sale. Tap a bike to see full details.</p>
@@ -70,7 +66,6 @@
   </div>
 </div></section>
 
-<!-- IN STOCK -->
 <section style="background:#fafafa" class="section"><div class="wrap">
   <div class="product-grid" style="padding:0">
     <img src="gallery.jpg" alt="Surron bikes in stock" loading="eager"
@@ -90,7 +85,6 @@
   </div>
 </div></section>
 
-<!-- WHY EVOBIKE -->
 <section class="section"><div class="wrap">
   <h2 class="reveal">Why Buy From EVOBIKE?</h2>
   <div class="grid3">
@@ -109,7 +103,6 @@
   </div>
 </div></section>
 
-<!-- REVIEWS -->
 <section style="background:#fff1f0" class="section"><div class="wrap">
   <h2 class="reveal">Customer Reviews</h2>
   <div class="grid3">
@@ -131,7 +124,6 @@
   </div>
 </div></section>
 
-<!-- FAQ -->
 <section class="section"><div class="wrap" style="max-width:800px">
   <h2 class="reveal">Questions</h2>
   <div style="margin-top:28px;display:grid;gap:14px">
@@ -148,9 +140,8 @@
 
 <div id="site-footer"></div>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 <script>
-/* GARAGE TAP - inside index.html so it always works */
 var garageOpened = false;
 
 function garageSound(){
@@ -199,8 +190,13 @@ try{
   }
 }catch(e){}
 
-if(typeof startSnow === 'function') startSnow();
-if(typeof startCountdown === 'function') startCountdown();
+window.addEventListener('load', function(){
+  if(typeof startSnow === 'function') startSnow();
+  if(typeof startCountdown === 'function') startCountdown();
+  document.querySelectorAll('.reveal').forEach(function(el){
+    el.classList.add('show');
+  });
+});
 </script>
 </body>
 </html>
