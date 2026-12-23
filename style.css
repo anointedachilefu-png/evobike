@@ -78,7 +78,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-
 .price{font-size:32px;font-weight:900;color:#e10600}
 .stock{color:#16a34a;font-weight:800;font-size:13px;margin-top:12px}
 
-/* REVEAL - staggered */
+/* REVEAL */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.show{opacity:1;transform:none}
 .grid3 .reveal:nth-child(2){transition-delay:.12s}
@@ -93,16 +93,15 @@ input:focus,select:focus{border-color:#e10600;box-shadow:0 0 0 3px #ffe3e1}
 footer{border-top:1px solid #eee;padding:44px 0 96px;text-align:center}
 footer img{height:48px;margin:auto;object-fit:contain}
 
-/* WHATSAPP FLOAT - real icon */
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25D366;color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:waBounce 2.2s infinite}
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25D366;color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:bounce 2.2s infinite}
 .wa-float .wa-icon{width:34px;height:34px;flex-basis:34px}
 .wa-float::before{content:"";position:absolute;inset:-6px;border:2px solid rgba(37,211,102,.55);border-radius:50%;animation:waRing 2.2s infinite}
-@keyframes waBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes waRing{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.25);opacity:0}}
 
-/* GARAGE */
+/* GARAGE DOOR */
 #garage{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden}
-#shutter{position:absolute;inset:0;background:repeating-linear-gradient(#e10600 0 54px,#bd0500 54px 58px);transition:transform 1.8s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+#shutter{position:absolute;inset:0;background:repeating-linear-gradient(#e10600 0 54px,#bd0500 54px 58px);transition:transform 1.8s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;cursor:pointer}
 #garage.open #shutter{transform:translateY(-100%)}
 #garage.done{display:none}
 #shutter img{width:300px;max-width:82vw;background:#fff;border-radius:16px;padding:12px;animation:bounce 2s infinite}
@@ -118,16 +117,10 @@ footer img{height:48px;margin:auto;object-fit:contain}
 .spec{width:100%;border-collapse:collapse;margin-top:24px}
 .spec td{border-bottom:1px solid #eee;padding:13px 0}.spec td:first-child{color:#666;font-weight:700;padding-right:16px}
 
-/* STICKY BUY BAR - phone product/checkout */
+/* STICKY BUY BAR */
 .sticky-buy{display:none}
 
-/* SUCCESS CHECK */
-.success-pop{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
-.success-box{background:#fff;border-radius:26px;padding:34px;text-align:center;max-width:340px;width:100%;animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-.check-circle{width:82px;height:82px;margin:auto;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;animation:bounce 1s infinite}
-
-/* ---------- PHONE ---------- */
+/* PHONE */
 @media(max-width:800px){
   .wrap{padding:0 16px}
   .menu{display:none}
