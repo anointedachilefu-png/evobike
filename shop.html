@@ -1,66 +1,75 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shop | EVOBIKE</title><meta name="robots" content="noai, noimageai">
-<link rel="icon" href="logo.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Shop | EVOBIKE</title><meta name="robots" content="noai,noimageai"><link rel="icon" href="logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-html,body{max-width:100vw;overflow-x:hidden}body{background:#fff;color:#111;user-select:none}
+html,body{width:100%;max-width:100vw;overflow-x:hidden}body{background:#fff;color:#111;user-select:none}
 a{text-decoration:none;color:inherit}img{display:block;max-width:100%}
-.wrap{max-width:1200px;margin:auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#e10600;color:#fff;font-weight:800;padding:14px 28px;border-radius:999px;border:0;cursor:pointer}
-.btn2{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid #111;font-weight:800;padding:12px 26px;border-radius:999px;background:#fff;cursor:pointer}
-.wa{background:#25D366!important;color:#fff!important;border-color:#25D366!important}
-.wa-icon{width:21px;height:21px}
-.topbar{background:#e10600;color:#fff;overflow:hidden;padding:9px 0;font-weight:700;font-size:14px}
-.marquee{display:flex;gap:40px;white-space:nowrap;width:max-content;animation:move 18s linear infinite}
+.wrap{width:100%;max-width:1100px;margin:auto;padding:0 16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;background:#e10600;color:#fff;font-weight:800;padding:14px 24px;border-radius:999px;border:0;cursor:pointer}
+.btn2{display:flex;align-items:center;justify-content:center;gap:9px;border:2px solid #111;font-weight:800;padding:13px 24px;border-radius:999px;background:#fff;cursor:pointer;width:100%}
+.wa{background:#25D366!important;color:#fff!important;border-color:#25D366!important}.wa-icon{width:21px;height:21px}
+.topbar{background:#e10600;color:#fff;overflow:hidden;padding:9px 0;font-weight:700;font-size:13px}
+.marquee{display:flex;gap:36px;white-space:nowrap;width:max-content;animation:move 16s linear infinite}
 @keyframes move{to{transform:translateX(-50%)}}
 header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #eee}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:10px}
-.nav img{height:42px;max-width:180px;object-fit:contain}.menu{display:flex;gap:28px;font-weight:700}
-.burger{display:none;background:#111;color:#fff;border:0;width:46px;height:46px;border-radius:12px;font-size:22px}
-#drawer{position:fixed;top:0;right:0;height:100dvh;width:min(320px,86vw);background:#fff;z-index:90;transform:translateX(105%);transition:.35s;padding:22px;display:flex;flex-direction:column;box-shadow:-15px 0 40px rgba(0,0,0,.18)}
-#drawer.show{transform:none}#drawer nav{display:grid;gap:6px;margin-top:24px}
-#drawer nav a{font-weight:800;font-size:18px;padding:14px;border-radius:14px;background:#fafafa}
-.section{padding:56px 0}.section h2{font-size:clamp(28px,7vw,40px);font-weight:900}
-.section h2:after{content:"";display:block;height:5px;width:72px;background:#e10600;border-radius:99px;margin-top:10px}
-.sub{color:#666;margin-top:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
-.card{border:1px solid #eee;border-radius:24px;overflow:hidden;background:#fff}
-.card .imgbox img{height:260px;width:100%;object-fit:contain;padding:16px}.card-body{padding:24px}
+.nav .logo{height:34px;max-width:150px;object-fit:contain}.menu{display:flex;gap:26px;font-weight:700}
+.burger{display:none;background:#111;color:#fff;border:0;width:44px;height:44px;border-radius:12px;font-size:21px}
+#drawer{position:fixed;top:0;right:0;height:100dvh;width:min(320px,86vw);background:#fff;z-index:90;transform:translateX(105%);transition:.3s;padding:20px;display:flex;flex-direction:column;box-shadow:-15px 0 40px rgba(0,0,0,.18)}
+#drawer.show{transform:none}#drawer nav{display:grid;gap:6px;margin-top:22px}
+#drawer nav a{font-weight:800;font-size:17px;padding:14px;border-radius:14px;background:#fafafa}
+.section{padding:42px 0 54px}h1{font-size:38px;font-weight:900}
+h1:after{content:"";display:block;height:5px;width:72px;background:#e10600;border-radius:99px;margin-top:10px}
+.sub{color:#666;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.card{border:1px solid #eee;border-radius:22px;overflow:hidden;background:#fff}
+.card .imgbox img{height:245px;width:100%;object-fit:contain;padding:14px}.card-body{padding:22px}
 .badge{display:inline-block;background:#fff1f0;color:#e10600;font-weight:800;font-size:12px;padding:7px 12px;border-radius:999px}
-.old{text-decoration:line-through;color:#999;font-size:14px}.price{font-size:32px;font-weight:900;color:#e10600}
+.old{text-decoration:line-through;color:#999;font-size:14px}.price{font-size:30px;font-weight:900;color:#e10600}
 .stock{color:#16a34a;font-weight:800;font-size:13px;margin-top:12px}
-footer{border-top:1px solid #eee;padding:44px 0 96px;text-align:center}
-footer img.logo{height:48px;max-width:200px;margin:0 auto;object-fit:contain}
+footer{border-top:1px solid #eee;padding:38px 0 96px;text-align:center}
+footer .logo{height:46px;max-width:190px;margin:0 auto;object-fit:contain}
 footer p{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25D366;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.wa-float img{width:34px;height:34px}
-@media(max-width:800px){.wrap{padding:0 15px}.menu{display:none}.burger{display:block}.nav img{height:32px;max-width:46vw}.nav .btn{padding:10px 14px;font-size:13px}.grid3{grid-template-columns:minmax(0,1fr)}.card .imgbox img{height:220px}.section{padding:42px 0}}
-@media(max-width:420px){.nav .btn{display:none}}
+.wa-float{position:fixed;right:15px;bottom:15px;z-index:60;background:#25D366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.wa-float img{width:32px;height:32px}
+.doc-overlay{display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.55);overflow-y:auto;padding:16px}
+.doc-overlay.show{display:block}.doc{background:#fff;max-width:760px;margin:24px auto;border-radius:18px;padding:28px 24px;position:relative}
+.doc .doc-logo{height:52px;max-width:220px;object-fit:contain}.doc h2{font-size:26px;font-weight:900;margin-top:18px}
+.doc h3{font-size:16px;font-weight:900;margin:20px 0 8px}.doc p,.doc li{color:#333;line-height:1.7;font-size:15px}.doc ul{padding-left:20px}
+.doc-close{position:absolute;top:16px;right:16px;background:#fff1f0;color:#e10600;border:0;width:42px;height:42px;border-radius:50%;font-weight:900;cursor:pointer}
+.doc table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.doc td{border:1px solid #e5e5e5;padding:11px}.doc td:first-child{font-weight:700;width:42%;background:#fafafa}
+.doc-foot{margin-top:24px;padding-top:16px;border-top:1px solid #eee;color:#666;font-size:14px;line-height:1.7}
+@media(max-width:800px){.menu{display:none}.burger{display:block}.nav .order{display:none}
+.grid{grid-template-columns:minmax(0,1fr)}.card .imgbox img{height:220px}h1{font-size:32px}.section{padding:30px 0 44px}
+.doc{padding:24px 18px;margin:10px auto}}
 </style></head><body>
 <div class="topbar"><div class="marquee"><span>NEXT DAY DELIVERY WORLDWIDE</span><span>CHRISTMAS SALE - ALL SURRON $100</span><span>PAY ON WHATSAPP</span><span>NEXT DAY DELIVERY WORLDWIDE</span><span>CHRISTMAS SALE - ALL SURRON $100</span><span>PAY ON WHATSAPP</span></div></div>
 <header><div class="wrap nav">
-<a href="index.html"><img src="logo.png" alt="EVOBIKE"></a>
+<a href="index.html"><img class="logo" src="logo.png" alt="EVOBIKE"></a>
 <nav class="menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="lightbee.html">Light Bee</a><a href="ultrabee.html">Ultra Bee</a><a href="stormbee.html">Storm Bee</a></nav>
-<div style="display:flex;gap:10px;align-items:center"><a class="btn" style="padding:10px 20px" href="shop.html">Order - $100</a>
-<button class="burger" type="button" onclick="toggleMenu()">&#9776;</button></div></div></header>
+<a class="btn order" href="shop.html" style="padding:11px 20px">Order - $100</a>
+<button class="burger" type="button" onclick="toggleMenu()">&#9776;</button></div></header>
 <aside id="drawer">
 <button type="button" onclick="toggleMenu()" style="align-self:flex-end;background:#fff1f0;color:#e10600;border:0;width:42px;height:42px;border-radius:50%;font-weight:900">X</button>
-<img src="logo.png" style="height:44px;object-fit:contain;object-position:left">
-<nav><a href="index.html">Home</a><a href="shop.html">Shop All Bikes</a><a href="lightbee.html">Light Bee X - $100</a><a href="ultrabee.html">Ultra Bee - $100</a><a href="stormbee.html">Storm Bee - $100</a><a href="warranty.pdf" target="_blank">Warranty Document</a><a href="inspection.pdf" target="_blank">Inspection Sheet</a></nav>
-<button class="btn wa" type="button" style="margin-top:auto;width:100%;padding:16px" onclick="chatWA('Hello EVOBIKE, I want to buy a Surron for $100')"><img class="wa-icon" src="https://cdn.simpleicons.org/whatsapp/ffffff" alt=""> Chat on WhatsApp</button>
+<img src="logo.png" style="height:42px;object-fit:contain;object-position:left">
+<nav><a href="index.html">Home</a><a href="shop.html">Shop All Bikes</a><a href="lightbee.html">Light Bee X - $100</a><a href="ultrabee.html">Ultra Bee - $100</a><a href="stormbee.html">Storm Bee - $100</a>
+<a href="#" onclick="toggleMenu();openDoc('warrantyDoc');return false">Warranty Document</a>
+<a href="#" onclick="toggleMenu();openDoc('inspectionDoc');return false">Inspection Sheet</a></nav>
+<button class="btn wa" type="button" style="margin-top:auto;width:100%" onclick="chatWA('Hello EVOBIKE, I want to buy a Surron for $100')"><img class="wa-icon" src="https://cdn.simpleicons.org/whatsapp/ffffff" alt=""> Chat on WhatsApp</button>
 </aside>
 
 <section class="section"><div class="wrap">
-<h2>Shop All Bikes</h2><p class="sub">All models $100. Next day delivery worldwide.</p>
-<div class="grid3">
+<h1>Shop All Bikes</h1><p class="sub">All models $100. Next day delivery worldwide.</p>
+<div class="grid">
 <article class="card"><a href="lightbee.html"><div class="imgbox"><img src="lightbee.jpg" alt="Surron Light Bee X"></div></a>
 <div class="card-body"><span class="badge">CHRISTMAS SALE</span>
 <h3 style="font-size:21px;font-weight:900;margin-top:12px">Surron Light Bee X</h3>
 <p style="color:#666;font-size:14px;margin-top:6px">75km/h - 100km range - Lightweight</p>
 <p style="margin-top:8px"><b>Colour:</b> Black / White</p>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px">
 <div><span class="old">$4,499</span><p class="price">$100</p></div><a class="btn" href="lightbee.html">View Bike</a></div>
 <p class="stock">In stock - next day delivery</p></div></article>
 
@@ -69,7 +78,7 @@ footer p{display:flex;align-items:center;justify-content:center;gap:7px;white-sp
 <h3 style="font-size:21px;font-weight:900;margin-top:12px">Surron Ultra Bee</h3>
 <p style="color:#666;font-size:14px;margin-top:6px">90km/h - 140km range - More power</p>
 <p style="margin-top:8px"><b>Colour:</b> White</p>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px">
 <div><span class="old">$4,499</span><p class="price">$100</p></div><a class="btn" href="ultrabee.html">View Bike</a></div>
 <p class="stock">In stock - next day delivery</p></div></article>
 
@@ -78,26 +87,56 @@ footer p{display:flex;align-items:center;justify-content:center;gap:7px;white-sp
 <h3 style="font-size:21px;font-weight:900;margin-top:12px">Surron Storm Bee</h3>
 <p style="color:#666;font-size:14px;margin-top:6px">110km/h - Full-size - Maximum power</p>
 <p style="margin-top:8px"><b>Colour:</b> Red / Black</p>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px">
 <div><span class="old">$4,499</span><p class="price">$100</p></div><a class="btn" href="stormbee.html">View Bike</a></div>
 <p class="stock">In stock - next day delivery</p></div></article>
 </div>
-<div style="text-align:center;margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<a class="btn2" href="warranty.pdf" target="_blank">Warranty Document PDF</a>
-<a class="btn2" href="inspection.pdf" target="_blank">Inspection Sheet PDF</a>
+<div style="display:grid;gap:11px;max-width:460px;margin:34px auto 0">
+<button class="btn2" type="button" onclick="openDoc('warrantyDoc')">Warranty Document</button>
+<button class="btn2" type="button" onclick="openDoc('inspectionDoc')">Inspection Sheet</button>
 </div></div></section>
 
 <footer><div class="wrap">
 <img class="logo" src="logo.png" alt="EVOBIKE">
-<p style="margin-top:16px;font-weight:800;color:#128C4B"><img class="wa-icon" src="https://cdn.simpleicons.org/whatsapp/128C4B" alt=""><span>+1 334 789 0592</span></p>
+<p style="margin-top:15px;font-weight:800;color:#128C4B"><img class="wa-icon" src="https://cdn.simpleicons.org/whatsapp/128C4B" alt=""><span>+1 334 789 0592</span></p>
 <p style="color:#666;margin-top:8px">Email: evobike@gmail.com</p>
-<p style="margin-top:14px;gap:18px"><a href="warranty.pdf" target="_blank" style="color:#e10600;font-weight:700">Warranty</a><a href="inspection.pdf" target="_blank" style="color:#e10600;font-weight:700">Inspection</a><a href="shop.html" style="font-weight:700">Shop</a></p>
-<p style="color:#999;font-size:14px;margin-top:20px">&copy; 2026 EVOBIKE - evobike.store</p>
+<p style="margin-top:14px;gap:18px"><a href="#" onclick="openDoc('warrantyDoc');return false" style="color:#e10600;font-weight:700">Warranty</a><a href="#" onclick="openDoc('inspectionDoc');return false" style="color:#e10600;font-weight:700">Inspection</a><a href="shop.html" style="font-weight:700">Shop</a></p>
+<p style="color:#999;font-size:14px;margin-top:18px">&copy; 2026 EVOBIKE - evobike.store</p>
 </div></footer>
+
+<div class="doc-overlay" id="warrantyDoc"><div class="doc">
+<button class="doc-close" type="button" onclick="closeDoc('warrantyDoc')">X</button>
+<img class="doc-logo" src="logo.png" alt="EVOBIKE"><h2>Warranty Document</h2>
+<p style="margin-top:8px">EVOBIKE - evobike.store<br>WhatsApp: +1 334 789 0592<br>Email: evobike@gmail.com</p>
+<h3>Covered models</h3><table><tr><td>Models</td><td>Surron Light Bee X, Ultra Bee, Storm Bee</td></tr><tr><td>Price paid</td><td>$100</td></tr><tr><td>Included</td><td>Bike, battery, charger, tool kit</td></tr><tr><td>Delivery</td><td>Next day delivery worldwide</td></tr></table>
+<h3>What is covered</h3><ul><li>Motor fault not caused by accident or misuse</li><li>Battery fault on arrival</li><li>Charger fault on arrival</li><li>Electrical fault found during first check</li></ul>
+<h3>What is not covered</h3><ul><li>Accident damage, drops and crashes</li><li>Water damage from deep water</li><li>Parts changed or opened by another repairer</li><li>Normal wear: tyres, brake pads and chain</li></ul>
+<h3>How to claim</h3><p>Message us on WhatsApp at +1 334 789 0592 with your name, order details, photos and a short video of the fault.</p>
+<div class="doc-foot">EVOBIKE<br>evobike.store<br>WhatsApp: +1 334 789 0592<br>Email: evobike@gmail.com</div>
+<button class="btn" type="button" style="margin-top:20px;width:100%" onclick="closeDoc('warrantyDoc')">Close Document</button>
+</div></div>
+
+<div class="doc-overlay" id="inspectionDoc"><div class="doc">
+<button class="doc-close" type="button" onclick="closeDoc('inspectionDoc')">X</button>
+<img class="doc-logo" src="logo.png" alt="EVOBIKE"><h2>Inspection Sheet</h2>
+<p style="margin-top:8px">Every EVOBIKE bike is checked before dispatch using this sheet.</p>
+<h3>Checks completed</h3><table>
+<tr><td>Battery charge</td><td>Checked</td></tr><tr><td>Motor and throttle</td><td>Checked</td></tr>
+<tr><td>Front and rear brakes</td><td>Checked</td></tr><tr><td>Tyres and wheels</td><td>Checked</td></tr>
+<tr><td>Chain and sprocket</td><td>Checked</td></tr><tr><td>Lights and display</td><td>Checked</td></tr>
+<tr><td>Charger</td><td>Included and checked</td></tr><tr><td>Tool kit</td><td>Included</td></tr>
+<tr><td>Frame and body</td><td>Checked</td></tr></table>
+<h3>Result</h3><p>Passed inspection and ready for dispatch. Tracking is sent on WhatsApp after payment.</p>
+<div class="doc-foot">EVOBIKE<br>evobike.store<br>WhatsApp: +1 334 789 0592<br>Email: evobike@gmail.com</div>
+<button class="btn" type="button" style="margin-top:20px;width:100%" onclick="closeDoc('inspectionDoc')">Close Document</button>
+</div></div>
+
 <a class="wa-float" href="#" onclick="chatWA('Hello EVOBIKE, I need help choosing a Surron');return false"><img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="WhatsApp"></a>
 <script>
 function chatWA(m){window.open("https://wa.me/13347890592?text="+encodeURIComponent(m),"_blank");}
 function toggleMenu(){document.getElementById("drawer").classList.toggle("show");}
-["contextmenu","copy","cut","selectstart"].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();});});
-</script>
-</body></html>
+function openDoc(id){document.getElementById(id).classList.add("show");document.body.style.overflow="hidden";}
+function closeDoc(id){document.getElementById(id).classList.remove("show");document.body.style.overflow="";}
+document.querySelectorAll(".doc-overlay").forEach(function(el){el.addEventListener("click",function(e){if(e.target===el){el.classList.remove("show");document.body.style.overflow="";}});});
+["contextmenu","copy","cut","selectstart"].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest(".doc"))return;e.preventDefault();});});
+</script></body></html>
