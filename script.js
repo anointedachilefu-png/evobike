@@ -7,17 +7,21 @@ const BIKES = {
   stormbee:{name:"Surron Storm Bee",img:"stormbee.jpg",color:"Red / Black",page:"stormbee.html",spec:"110km/h • Full-size • Maximum power"}
 };
 
-/* REAL WHATSAPP ICON - SVG, no image file */
 const WA_ICON = [STRIPPED 648 bytes];
 
-/* NOTIFICATION: real orders only, all other pings blocked */
 async function notify(type, data){
   if(!type || !type.startsWith('NEW EVOBIKE ORDER')) return;
   try{
-    await fetch('/api/notify',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({type:type,data:data,[STRIPPED]new Date().toLocaleString()})
+    const payload = {};
+    payload.type = type;
+    payload.data = data;
+    payload.page = window.location.pathname;
+    payload.time = new Date().toLocaleString();
+
+    await fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
     });
   }catch(e){}
 }
@@ -36,12 +40,11 @@ function toggleMenu(open){
 
 document.addEventListener('DOMContentLoaded', function(){
 
-  /* HEADER + MOBILE MENU */
   var h = document.getElementById('site-header');
   if(h) h.innerHTML = `
   <div class="topbar"><div class="marquee">
-    <span>NEXT DAY DELIVERY WORLDWIDE</span><span>•</span><span>CHRISTMAS SALE - ALL SURRON $100</span><span>•</span><span>PAY ON 【entity-WHATSAPP¦canonical_name=WhatsApp】</span><span>•</span>
-    <span>NEXT DAY DELIVERY WORLDWIDE</span><span>•</span><span>CHRISTMAS SALE - ALL SURRON $100</span><span>•</span><span>PAY ON 【entity-WHATSAPP¦canonical_name=WhatsApp】</span><span>•</span>
+    <span>NEXT DAY DELIVERY WORLDWIDE</span><span>•</span><span>CHRISTMAS SALE - ALL SURRON $100</span><span>•</span><span>PAY ON WHATSAPP</span><span>•</span>
+    <span>NEXT DAY DELIVERY WORLDWIDE</span><span>•</span><span>CHRISTMAS SALE - ALL SURRON $100</span><span>•</span><span>PAY ON WHATSAPP</span><span>•</span>
   </div></div>
   <header><div class="wrap nav">
     <a href="index.html"><img src="logo.png" alt="EVOBIKE" fetchpriority="high"></a>
@@ -68,12 +71,11 @@ document.addEventListener('DOMContentLoaded', function(){
     </nav>
     <button class="btn wa-btn" type="button" style="margin-top:auto;padding:16px"
       onclick="chatWA('Hello EVOBIKE, I want to buy a Surron for $100')">
-      ${WA_ICON} Chat on 【entity-WhatsApp¦canonical_name=WhatsApp】
+      ${WA_ICON} Chat on WhatsApp
     </button>
     <p style="text-align:center;color:#888;font-size:13px;margin-top:14px">Next day delivery worldwide</p>
   </aside>`;
 
-  /* FOOTER + FLOATING WHATSAPP ICON */
   var f = document.getElementById('site-footer');
   if(f) f.innerHTML = `
   <footer><div class="wrap">
@@ -84,10 +86,9 @@ document.addEventListener('DOMContentLoaded', function(){
     <p style="color:#666;margin-top:8px">Email: evobike@gmail.com</p>
     <p style="color:#999;font-size:14px;margin-top:20px">© 2026 EVOBIKE. All rights reserved.</p>
   </div></footer>
-  <a class="wa-float" href="#" aria-label="Chat on 【entity-WhatsApp¦canonical_name=WhatsApp】"
+  <a class="wa-float" href="#" aria-label="Chat on WhatsApp"
      onclick="chatWA('Hello EVOBIKE, I need help choosing a Surron');return false">${WA_ICON}</a>`;
 
-  /* Real icon on every WhatsApp button already on page */
   document.querySelectorAll('button, a').forEach(function(el){
     var t = el.textContent.trim();
     if(/whatsapp/i.test(t) && !el.querySelector('.wa-icon') && !el.classList.contains('wa-float')){
@@ -96,13 +97,11 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   });
 
-  /* Moving road under hero bike */
   var heroPhoto = document.querySelector('.hero-photo');
   if(heroPhoto && !heroPhoto.querySelector('.road')){
     heroPhoto.insertAdjacentHTML('beforeend','<div class="road"></div>');
   }
 
-  /* Bike cards - images eager, no loading delay */
   var grid = document.getElementById('bike-grid');
   if(grid) grid.innerHTML = Object.values(BIKES).map(function(b){
     return `
@@ -124,7 +123,6 @@ document.addEventListener('DOMContentLoaded', function(){
     </article>`;
   }).join('');
 
-  /* Sticky Buy bar - product pages, phone only */
   var h1 = document.querySelector('h1');
   var title = h1 ? h1.textContent.trim() : '';
   if(/Light Bee|Ultra Bee|Storm Bee/.test(title)){
@@ -141,7 +139,6 @@ document.addEventListener('DOMContentLoaded', function(){
     }, 500);
   }
 
-  /* Scroll reveal movement */
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting) e.target.classList.add('show');
@@ -150,7 +147,6 @@ document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 });
 
-/* SNOW - homepage hero only, lighter on phone */
 function startSnow(){
   var c = document.getElementById('snow');
   if(!c) return;
@@ -179,7 +175,6 @@ function startSnow(){
   })();
 }
 
-/* COUNTDOWN */
 function startCountdown(){
   var el = document.getElementById('countdown');
   if(!el) return;
